@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고양이 타이머</title>
+<meta name="description" content="고양이가 안고 있는 3D 뽀모도로 타이머. 다이얼을 돌려 시간을 맞추고, 집중을 마칠 때마다 고양이를 모으세요.">
+<meta name="theme-color" content="#ffe3bd">
+<link rel="canonical" href="https://smash-univ.app/CAT-TIMER/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="고양이 타이머">
+<meta property="og:url" content="https://smash-univ.app/CAT-TIMER/">
+<meta property="og:title" content="고양이 타이머 · 만지며 노는 3D 뽀모도로">
+<meta property="og:description" content="다이얼을 돌려 시간을 맞추고, 집중을 마칠 때마다 고양이를 모으세요. 기록도 저장돼요.">
+<meta property="og:image" content="https://smash-univ.app/CAT-TIMER/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="둥근 타이머를 안고 있는 3D 고양이">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="고양이 타이머 · 만지며 노는 3D 뽀모도로">
+<meta name="twitter:description" content="다이얼을 돌려 시간을 맞추고, 집중을 마칠 때마다 고양이를 모으세요. 기록도 저장돼요.">
+<meta name="twitter:image" content="https://smash-univ.app/CAT-TIMER/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 60C18 60 9 53 8.5 42C2 36 2 23 10 20.5C10.5 9 20 3.5 27 7.5Q32 10.5 37 7.5C44 3.5 53.5 9 54 20.5C62 23 62 36 55.5 42C55 53 46 60 32 60Z' fill='%23ffb45c'/%3E%3Cg fill='%23fff4ee'%3E%3Cpath d='M32 30.5C39 30.5 41.5 36 45 40C49 45 45.5 51.5 39.5 51C36.5 50.7 34.5 49.5 32 49.5C29.5 49.5 27.5 50.7 24.5 51C18.5 51.5 15 45 19 40C22.5 36 25 30.5 32 30.5Z'/%3E%3Cellipse cx='12.8' cy='30' rx='3.9' ry='5.2' transform='rotate(-18 12.8 30)'/%3E%3Cellipse cx='23.6' cy='18.4' rx='4.2' ry='5.7' transform='rotate(-6 23.6 18.4)'/%3E%3Cellipse cx='40.4' cy='18.4' rx='4.2' ry='5.7' transform='rotate(6 40.4 18.4)'/%3E%3Cellipse cx='51.2' cy='30' rx='3.9' ry='5.2' transform='rotate(18 51.2 30)'/%3E%3C/g%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D 타이머. 다이얼을 돌려 시간을 맞추고 가운데 손잡이를 눌러 시작하거나 멈춥니다." data-en-aria-label="3D timer. Drag the dial to set time, tap the knob to start or pause."></canvas>
+
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path class="fur" d="M32 60C18 60 9 53 8.5 42C2 36 2 23 10 20.5C10.5 9 20 3.5 27 7.5Q32 10.5 37 7.5C44 3.5 53.5 9 54 20.5C62 23 62 36 55.5 42C55 53 46 60 32 60Z"/><g class="beans"><path d="M32 30.5C39 30.5 41.5 36 45 40C49 45 45.5 51.5 39.5 51C36.5 50.7 34.5 49.5 32 49.5C29.5 49.5 27.5 50.7 24.5 51C18.5 51.5 15 45 19 40C22.5 36 25 30.5 32 30.5Z"/><ellipse cx="12.8" cy="30" rx="3.9" ry="5.2" transform="rotate(-18 12.8 30)"/><ellipse cx="23.6" cy="18.4" rx="4.2" ry="5.7" transform="rotate(-6 23.6 18.4)"/><ellipse cx="40.4" cy="18.4" rx="4.2" ry="5.7" transform="rotate(6 40.4 18.4)"/><ellipse cx="51.2" cy="30" rx="3.9" ry="5.2" transform="rotate(18 51.2 30)"/></g></svg><span data-en="Cat Timer">고양이 타이머</span></div>
+  <div class="top-actions">
+    <button class="icon-btn heart" id="btnSupport" title="후원" data-en-title="Support" aria-label="만든 사람 후원하기" data-en-aria-label="Support the maker">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>
+    </button>
+    <button class="icon-btn" id="btnPip" title="항상 위에 뜨는 작은 창 (P)" data-en-title="Mini window, always on top (P)" aria-label="작은 창 열기" data-en-aria-label="Open picture-in-picture" hidden>
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect class="fillr" x="12" y="11.5" width="7" height="5.5" rx="1.2"/></svg>
+    </button>
+    <button class="icon-btn" id="btnRecord" title="기록 (H)" data-en-title="Record (H)" aria-label="기록 열기" data-en-aria-label="Open record">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    </button>
+    <button class="icon-btn" id="btnSound" title="소리 (M)" data-en-title="Sound (M)" aria-label="소리 켜고 끄기" data-en-aria-label="Toggle sound">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg>
+    </button>
+    <button class="icon-btn lang" id="btnLang" title="Switch to English" aria-label="Switch to English">EN</button>
+    <button class="icon-btn" id="btnHelp" title="사용법 (?)" data-en-title="How to play (?)" aria-label="사용법" data-en-aria-label="Help">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="hint" class="hint" hidden data-en="&lt;b>Drag the dial&lt;/b> to set · &lt;b>tap the knob&lt;/b> to start · &lt;b>drag the cat&lt;/b> to turn it">
+  <b>다이얼을 돌려</b> 시간 맞추기 · <b>발바닥을 눌러</b> 시작 · <b>고양이를 끌어</b> 돌려 보기
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<section class="panel" id="panel">
+  <div class="readout" role="timer" aria-live="off">
+    <span id="phase" class="phase">집중</span>
+    <span id="digits" class="digits">25:00</span>
+  </div>
+
+  <div class="presets" role="group" aria-label="뽀모도로 시간 고르기" data-en-aria-label="Pomodoro presets">
+    <button class="chip" data-preset="focus"><span data-en="Focus">집중</span> <small>25</small></button>
+    <button class="chip" data-preset="short"><span data-en="Short">짧은 휴식</span> <small>5</small></button>
+    <button class="chip" data-preset="long"><span data-en="Long">긴 휴식</span> <small>15</small></button>
+    <span class="tally" id="tally" title="오늘 마친 집중 횟수" data-en-title="Focus sessions finished today"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.4" ry="4.4"/><ellipse cx="5" cy="10.6" rx="2" ry="2.7"/><ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.9"/><ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.9"/><ellipse cx="19" cy="10.6" rx="2" ry="2.7"/></svg><span id="tallyN">0</span></span>
+  </div>
+
+  <div class="row set-row">
+    <div class="hms" role="group" aria-label="시간 정하기" data-en-aria-label="Set duration">
+      <label><input id="inH" inputmode="numeric" maxlength="2" value="00" aria-label="시" data-en-aria-label="Hours"><span data-en="h">시</span></label>
+      <b>:</b>
+      <label><input id="inM" inputmode="numeric" maxlength="2" value="25" aria-label="분" data-en-aria-label="Minutes"><span data-en="m">분</span></label>
+      <b>:</b>
+      <label><input id="inS" inputmode="numeric" maxlength="2" value="00" aria-label="초" data-en-aria-label="Seconds"><span data-en="s">초</span></label>
+    </div>
+    <select id="selScale" aria-label="다이얼 범위" data-en-aria-label="Dial range" title="다이얼 범위" data-en-title="Dial range"></select>
+  </div>
+
+  <div class="row controls">
+    <button class="btn ghost" id="btnReset" title="처음으로 (R)" data-en-title="Reset (R)" data-en="Reset">처음으로</button>
+    <button class="btn primary" id="btnStart" title="시작 / 멈춤 (스페이스)" data-en-title="Start / pause (Space)">시작</button>
+    <button class="btn ghost" id="btnPlus" title="1분 더하기 (↑)" data-en-title="Add one minute (↑)" data-en="+1 min">+1분</button>
+  </div>
+
+  <div class="row extras">
+    <div class="swatches" id="swatches" role="group" aria-label="고양이" data-en-aria-label="Cat"></div>
+    <label class="toggle" title="가는 동안 째깍 소리 내기" data-en-title="Tick sound while running"><input type="checkbox" id="chkTick"><span></span><em data-en="Tick">째깍</em></label>
+    <label class="toggle" title="다음 집중이나 휴식을 자동으로 시작" data-en-title="Start the next pomodoro phase automatically"><input type="checkbox" id="chkAuto"><span></span><em data-en="Auto">자동</em></label>
+  </div>
+</section>
+
+<aside class="drawer" id="record" aria-label="기록" data-en-aria-label="Record" hidden>
+  <div class="drawer-head">
+    <h2 data-en="Record">기록</h2>
+    <button class="icon-btn" id="btnCloseRecord" aria-label="기록 닫기" data-en-aria-label="Close record"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="stats">
+    <div><span id="stToday">0m</span><small data-en="focus today">오늘 집중</small></div>
+    <div><span id="stSessions">0</span><small data-en="sessions today">오늘 횟수</small></div>
+    <div><span id="stStreak">0</span><small data-en="day streak">연속 일수</small></div>
+    <div><span id="stTotal">0h</span><small data-en="all-time focus">전체 집중</small></div>
+  </div>
+  <button class="btn primary brag" id="btnBrag" data-en="Share my record">내 기록 자랑하기</button>
+  <h3 data-en="Last 7 days">지난 7일</h3>
+  <div class="bars" id="bars"></div>
+  <h3 data-en="Recent">최근 기록</h3>
+  <ol class="log" id="log"></ol>
+  <div class="support-row">
+    <span data-en="Like the timer?">타이머가 마음에 드나요?</span>
+    <a class="btn support kakao" href="https://qr.kakaopay.com/FKcOJKyOy1f405462" target="_blank" rel="noopener" data-support="kakaopay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.9 4 3 7.1 3 11c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.4c.7.1 1.4.2 2.2.2 5.1 0 9-3.1 9-7s-3.9-7-9-7z"/></svg><span data-en="KakaoPay">카카오페이</span></a>
+    <a class="btn support toss" href="supertoss://send?amount=1000&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100123297463&amp;origin=qr" data-support="toss" data-en="Toss">토스</a>
+  </div>
+  <div class="drawer-foot">
+    <span id="storeNote" class="note"></span>
+    <button class="btn ghost small" id="btnExport" data-en="Export CSV">CSV로 저장</button>
+    <button class="btn ghost small danger" id="btnClear" data-en="Clear">지우기</button>
+  </div>
+</aside>
+
+<dialog id="share" class="share">
+  <div class="share-head">
+    <h2 data-en="Brag card">자랑 카드</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="닫기" data-en-aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </div>
+  <div class="seg" role="group" aria-label="기간" data-en-aria-label="Period">
+    <button data-period="today" data-en="Today">오늘</button><button data-period="week" data-en="7 days">7일</button><button data-period="all" data-en="All time">전체</button>
+  </div>
+  <img id="cardImg" class="card-img" alt="내 집중 기록 카드" data-en-alt="Your focus record as an image card">
+  <div class="share-actions">
+    <button class="btn primary" id="btnShareNative" data-en="Share">공유</button>
+    <button class="btn ghost" id="btnSave" data-en="Save image">이미지 저장</button>
+    <button class="btn ghost" id="btnCopy" data-en="Copy">복사</button>
+    <a class="btn ghost" id="btnX" target="_blank" rel="noopener" data-en="Post on X">X에 올리기</a>
+  </div>
+</dialog>
+
+<div class="og-text" aria-hidden="true">
+  <div class="og-brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path class="fur" d="M32 60C18 60 9 53 8.5 42C2 36 2 23 10 20.5C10.5 9 20 3.5 27 7.5Q32 10.5 37 7.5C44 3.5 53.5 9 54 20.5C62 23 62 36 55.5 42C55 53 46 60 32 60Z"/><g class="beans"><path d="M32 30.5C39 30.5 41.5 36 45 40C49 45 45.5 51.5 39.5 51C36.5 50.7 34.5 49.5 32 49.5C29.5 49.5 27.5 50.7 24.5 51C18.5 51.5 15 45 19 40C22.5 36 25 30.5 32 30.5Z"/><ellipse cx="12.8" cy="30" rx="3.9" ry="5.2" transform="rotate(-18 12.8 30)"/><ellipse cx="23.6" cy="18.4" rx="4.2" ry="5.7" transform="rotate(-6 23.6 18.4)"/><ellipse cx="40.4" cy="18.4" rx="4.2" ry="5.7" transform="rotate(6 40.4 18.4)"/><ellipse cx="51.2" cy="30" rx="3.9" ry="5.2" transform="rotate(18 51.2 30)"/></g></svg><span data-en="Cat Timer">고양이 타이머</span></div>
+  <h1>만지며 노는<br>고양이 타이머</h1>
+  <p>다이얼을 돌려 시간을 맞추고, 집중을 마칠 때마다 고양이를 모으세요.</p>
+  <div class="og-url">smash-univ.app/CAT-TIMER</div>
+</div>
+
+<dialog id="support" class="support-dlg">
+  <div class="share-head">
+    <h2 data-en="Support">후원</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="닫기" data-en-aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </div>
+  <p data-en="If this timer kept you on track, you can buy me a coffee. It is free and stays free either way.">타이머가 도움이 됐다면 커피 한 잔 값으로 응원해 주세요. 후원하지 않아도 계속 무료예요.</p>
+  <div class="support-links">
+    <a class="btn support kakao" href="https://qr.kakaopay.com/FKcOJKyOy1f405462" target="_blank" rel="noopener" data-support="kakaopay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.9 4 3 7.1 3 11c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.4c.7.1 1.4.2 2.2.2 5.1 0 9-3.1 9-7s-3.9-7-9-7z"/></svg><span data-en="Support with KakaoPay">카카오페이로 후원</span></a>
+    <a class="btn support toss" href="supertoss://send?amount=1000&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100123297463&amp;origin=qr" data-support="toss" data-en="Support with Toss">토스로 후원</a>
+  </div>
+</dialog>
+
+<dialog id="help">
+  <h2 data-en="How to play">사용법</h2>
+  <ul>
+    <li data-en="&lt;b>Drag the dial&lt;/b> (or the knob) to set time. It clicks on every tick. Hold &lt;kbd>Shift&lt;/kbd> for fine steps."><b>다이얼</b>이나 가운데 발바닥을 돌려 시간을 맞춰요. <kbd>Shift</kbd>를 누르고 돌리면 더 잘게 움직여요.</li>
+    <li data-en="&lt;b>Tap the knob&lt;/b> to start or pause."><b>발바닥을 누르면</b> 시작하거나 멈춰요.</li>
+    <li data-en="&lt;b>Scroll&lt;/b> over the dial to add or take away a step.">다이얼 위에서 <b>스크롤</b>하면 시간이 한 칸씩 늘거나 줄어요.</li>
+    <li data-en="&lt;b>Scroll anywhere else&lt;/b> or &lt;b>pinch&lt;/b> to zoom in and out.">다이얼 밖에서 <b>스크롤</b>하거나 <b>두 손가락</b>을 벌리고 오므리면 커지고 작아져요.</li>
+    <li data-en="&lt;b>Drag the cat&lt;/b> or the background to turn it any way you like. It stays there. &lt;b>Double-click the background&lt;/b> to bring it back to the front and the normal size."><b>고양이나 배경을 끌면</b> 어느 쪽으로든 돌아가고, 놓은 자리에 그대로 있어요. <b>배경을 두 번 누르면</b> 다시 앞을 보고 원래 크기로 돌아와요.</li>
+    <li data-en="&lt;b>Poke the cat&lt;/b> and it hops. &lt;b>Pick another cat&lt;/b> from the faces in the panel."><b>고양이를 콕 누르면</b> 폴짝 뛰어요. 아래 얼굴을 눌러 <b>다른 고양이</b>로 바꿀 수 있어요.</li>
+    <li data-en="&lt;b>Tap the range badge&lt;/b> (60 MIN) to switch the dial between minutes and hours.">다이얼 안의 <b>60분 표시를 누르면</b> 분과 시간 단위가 바뀌어요.</li>
+    <li data-en="Every finished focus session brings a &lt;b>new cat&lt;/b> to the desk. Poke them.">집중을 한 번 마칠 때마다 <b>새 고양이</b>가 놀러 와요. 눌러 보세요.</li>
+    <li data-en="Your sessions are saved in this browser. Open &lt;b>Record&lt;/b> to see them, then &lt;b>Share my record&lt;/b> for a brag card.">기록은 이 브라우저에 저장돼요. <b>기록</b>을 열어 보고 <b>내 기록 자랑하기</b>로 카드를 만들 수 있어요.</li>
+  </ul>
+  <p class="help-support"><span data-en="Made by Hong-Iron.">만든 사람 Hong-Iron.</span> <a href="#" id="helpSupport" data-en="Support it">후원하기</a></p>
+  <p class="keys" data-en="&lt;kbd>Space&lt;/kbd> start/pause · &lt;kbd>R&lt;/kbd> reset · &lt;kbd>↑&lt;/kbd>&lt;kbd>↓&lt;/kbd> ±1 min · &lt;kbd>C&lt;/kbd> next cat · &lt;kbd>F&lt;/kbd> face front · &lt;kbd>+&lt;/kbd>&lt;kbd>-&lt;/kbd> zoom · &lt;kbd>M&lt;/kbd> mute · &lt;kbd>H&lt;/kbd> record"><kbd>Space</kbd> 시작/멈춤 · <kbd>R</kbd> 처음으로 · <kbd>↑</kbd><kbd>↓</kbd> ±1분 · <kbd>C</kbd> 다음 고양이 · <kbd>F</kbd> 앞 보기 · <kbd>+</kbd><kbd>-</kbd> 확대/축소 · <kbd>M</kbd> 소리 끄기 · <kbd>H</kbd> 기록</p>
+  <form method="dialog"><button class="btn primary" data-en="Got it">알겠어요</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
