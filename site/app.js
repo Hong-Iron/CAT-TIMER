@@ -249,7 +249,10 @@ async function setCat(id) {
   catH = (c.top - c.minY) * k; camTarget.y = DESK_Y + catH * 0.49; resize();
   dial.position.set(0, DESK_Y + (c.cy - c.minY) * k, (c.z - c.midZ) * k - FRONT + DISC_Z);
   dial.rotation.x = -c.tilt; // the plate leans back a little
-  rim.position.copy(dial.position); rim.rotation.copy(dial.rotation);
+  // the rim grows backwards until it covers this cat's modelled plate; its front edge stays put
+  const deep = Math.max(1, (RIM_FRONT + DISC_Z - FRONT + c.deep * k + 0.04) / (RIM_FRONT + 0.46));
+  rim.scale.z = deep; rim.rotation.copy(dial.rotation);
+  rim.position.set(0, 0, RIM_FRONT * (1 - deep)).applyEuler(dial.rotation).add(dial.position);
   let g;
   try { g = await loadGlb(`big_${id}`); } catch (e) { toast(L('고양이를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'The cat could not load. Check your connection.')); return; }
   if (catId !== id) return; // picked another one meanwhile
@@ -271,7 +274,7 @@ async function setCat(id) {
 }
 
 // the disc it hugs: a thick rounded rim around the face
-const FRONT = 0.16;
+const FRONT = 0.16, RIM_FRONT = 0.215;
 const bodyMat = new THREE.MeshPhysicalMaterial({ color: THEMES[0].body, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.55 });
 const lipMat = new THREE.MeshPhysicalMaterial({ color: THEMES[0].lip, roughness: 0.4, clearcoat: 0.4, envMapIntensity: 0.55 });
 const rim = new THREE.Group(); tilt.add(rim);
